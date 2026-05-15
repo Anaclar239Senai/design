@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes | MediaBoost</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        .feedbacks{
+            padding: 120px 0;
+            background: #080808;
+        }
+
+        .feedback-grid{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 30px;
+            margin-top: 70px;
+        }
+
+        .feedback-card{
+            background: #101010;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 25px;
+            padding: 40px;
+            transition: 0.3s;
+        }
+
+        .feedback-card:hover{
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .feedback-stars{
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .feedback-card p{
+            color: #d4d4d4;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .client-info{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .client-avatar{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .client-text h4{
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .client-text span{
+            color: #9d9d9d;
+            font-size: 14px;
+        }
+
+        @media(max-width: 1000px){
+
+            .feedback-grid{
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <img src="logo.png" alt="MediaBoost" class="logo-img">
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+
+            <a href="contato.html" class="btn-header">
+                ORÇAMENTO
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- CLIENTES -->
+    <section class="clients" style="padding-top: 180px;">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    PARCERIAS
+                </span>
+
+                <h2>
+                    NOSSOS CLIENTES
+                </h2>
+
+                <p>
+                    Empresas que confiaram na MediaBoost para crescer no digital.
+                </p>
+
+            </div>
+
+            <div class="clients-grid">
+
+                <div class="client-card">
+                    <img src="cliente1.png" alt="Cliente 1">
+                </div>
+
+                <div class="client-card">
+                    <img src="cliente2.png" alt="Cliente 2">
+                </div>
+
+                <div class="client-card">
+                    <img src="cliente3.png" alt="Cliente 3">
+                </div>
+
+                <div class="client-card">
+                    <img src="cliente4.png" alt="Cliente 4">
+                </div>
+
+                <div class="client-card">
+                    <img src="cliente10.png" alt="Cliente 5">
+                </div>
+
+                <div class="client-card">
+                    <img src="cliente12.png" alt="Cliente 6">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEEDBACKS -->
+    <section class="feedbacks">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    AVALIAÇÕES
+                </span>
+
+                <h2>
+                    O QUE NOSSOS CLIENTES DIZEM
+                </h2>
+
+                <p>
+                    Resultados reais para empresas reais.
+                </p>
+
+            </div>
+
+            <div class="feedback-grid">
+
+                <!-- CARD -->
+                <div class="feedback-card">
+
+                    <div class="feedback-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        A MediaBoost transformou completamente nossa presença digital.
+                        Em poucos meses tivemos aumento nas vendas e muito mais autoridade no mercado.
+                    </p>
+
+                    <div class="client-info">
+
+                        <div class="client-avatar">
+                            R
+                        </div>
+
+                        <div class="client-text">
+                            <h4>Rafael Martins</h4>
+                            <span>CEO • VisionTech</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="feedback-card">
+
+                    <div class="feedback-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        Equipe extremamente profissional. O branding da nossa empresa ficou moderno,
+                        elegante e muito mais forte nas redes sociais.
+                    </p>
+
+                    <div class="client-info">
+
+                        <div class="client-avatar">
+                            A
+                        </div>
+
+                        <div class="client-text">
+                            <h4>Amanda Costa</h4>
+                            <span>Diretora • UrbanFit</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="feedback-card">
+
+                    <div class="feedback-stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        O tráfego pago trouxe resultados rápidos e aumentou significativamente
+                        nossos leads qualificados. Recomendo muito a MediaBoost.
+                    </p>
+
+                    <div class="client-info">
+
+                        <div class="client-avatar">
+                            L
+                        </div>
+
+                        <div class="client-text">
+                            <h4>Lucas Almeida</h4>
+                            <span>Fundador • Nexa Solutions</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="contact" style="text-align: center; background: #050505; padding: 120px 0;">
+
+        <div class="container">
+
+            <h2 style="font-size: 3rem; margin-bottom: 25px;">
+                SUA EMPRESA PODE SER A PRÓXIMA
+            </h2>
+
+            <p style="color: #bdbdbd; max-width: 700px; margin: 0 auto 40px; line-height: 1.8;">
+                Junte-se às empresas que estão crescendo com estratégias modernas de marketing digital.
+            </p>
+
+            <a href="contato.html" class="btn-gold">
+                SOLICITAR ORÇAMENTO
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

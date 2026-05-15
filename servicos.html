@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Serviços | MediaBoost</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        .services-hero{
+            position: relative;
+
+            min-height: 75vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 180px 0 120px;
+
+            overflow: hidden;
+
+            background:
+            linear-gradient(to right, rgba(0,0,0,0.94), rgba(0,0,0,0.65)),
+            url('services-bg.jpg');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .services-hero::before{
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+            radial-gradient(circle at right, rgba(244,180,0,0.22), transparent 35%);
+        }
+
+        .services-hero-content{
+            position: relative;
+            z-index: 2;
+
+            max-width: 850px;
+        }
+
+        .services-hero-content h1{
+            font-size: clamp(4rem, 8vw, 7rem);
+
+            font-weight: 900;
+
+            line-height: 0.95;
+
+            margin-bottom: 30px;
+
+            letter-spacing: -4px;
+        }
+
+        .services-hero-content h1 span{
+            color: var(--gold);
+        }
+
+        .services-hero-content p{
+            max-width: 700px;
+
+            color: #d4d4d4;
+
+            font-size: 1.1rem;
+
+            line-height: 2;
+        }
+
+        .services-page{
+            padding: 120px 0;
+
+            background: #080808;
+        }
+
+        .services-grid{
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+
+            gap: 30px;
+
+            margin-top: 80px;
+        }
+
+        .service-card{
+            position: relative;
+
+            background:
+            linear-gradient(180deg, #101010, #0b0b0b);
+
+            border: 1px solid rgba(255,255,255,0.05);
+
+            border-radius: 30px;
+
+            padding: 45px 35px;
+
+            overflow: hidden;
+
+            transition: 0.35s;
+        }
+
+        .service-card::before{
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 4px;
+
+            background: var(--gold);
+
+            transform: scaleX(0);
+
+            transform-origin: left;
+
+            transition: 0.35s;
+        }
+
+        .service-card:hover{
+            transform: translateY(-12px);
+
+            border-color: rgba(244,180,0,0.3);
+
+            box-shadow:
+            0 0 40px rgba(0,0,0,0.4),
+            0 0 25px rgba(244,180,0,0.08);
+        }
+
+        .service-card:hover::before{
+            transform: scaleX(1);
+        }
+
+        .service-number{
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 60px;
+            height: 60px;
+
+            border-radius: 18px;
+
+            background: rgba(244,180,0,0.1);
+
+            color: var(--gold);
+
+            font-size: 1.1rem;
+
+            font-weight: 800;
+
+            margin-bottom: 30px;
+        }
+
+        .service-card h3{
+            font-size: 1.7rem;
+
+            margin-bottom: 20px;
+
+            font-weight: 700;
+        }
+
+        .service-card p{
+            color: #cfcfcf;
+
+            line-height: 1.9;
+
+            margin-bottom: 30px;
+        }
+
+        .service-list{
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .service-list span{
+            color: #e5e5e5;
+
+            font-size: 14px;
+
+            position: relative;
+
+            padding-left: 22px;
+        }
+
+        .service-list span::before{
+            content: "•";
+
+            position: absolute;
+
+            left: 0;
+
+            color: var(--gold);
+
+            font-size: 20px;
+
+            top: -2px;
+        }
+
+        .results-section{
+            padding: 120px 0;
+
+            background: #050505;
+        }
+
+        .results-grid{
+            display: grid;
+
+            grid-template-columns: repeat(4,1fr);
+
+            gap: 25px;
+
+            margin-top: 70px;
+        }
+
+        .result-card{
+            background: #101010;
+
+            border: 1px solid rgba(255,255,255,0.05);
+
+            border-radius: 25px;
+
+            padding: 45px 30px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .result-card:hover{
+            transform: translateY(-10px);
+
+            border-color: rgba(244,180,0,0.25);
+        }
+
+        .result-card h3{
+            font-size: 3rem;
+
+            color: var(--gold);
+
+            margin-bottom: 15px;
+        }
+
+        .result-card p{
+            color: #cfcfcf;
+
+            line-height: 1.7;
+        }
+
+        .cta-services{
+            padding: 120px 0;
+
+            background:
+            linear-gradient(to right, rgba(0,0,0,0.92), rgba(0,0,0,0.88)),
+            url('cta-bg.jpg');
+
+            background-size: cover;
+            background-position: center;
+
+            text-align: center;
+        }
+
+        .cta-services h2{
+            font-size: 4rem;
+
+            margin-bottom: 25px;
+
+            font-weight: 900;
+        }
+
+        .cta-services p{
+            max-width: 800px;
+
+            margin: auto auto 40px;
+
+            color: #d0d0d0;
+
+            line-height: 2;
+        }
+
+        @media(max-width: 1100px){
+
+            .results-grid{
+                grid-template-columns: repeat(2,1fr);
+            }
+
+        }
+
+        @media(max-width: 700px){
+
+            .services-hero-content h1,
+            .cta-services h2{
+                font-size: 2.8rem;
+
+                letter-spacing: -2px;
+            }
+
+            .services-grid,
+            .results-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .service-card{
+                padding: 35px 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <img src="logo.png" alt="MediaBoost" class="logo-img">
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+
+            <a href="contato.html" class="btn-header">
+                ORÇAMENTO
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="services-hero">
+
+        <div class="container">
+
+            <div class="services-hero-content">
+
+                <span class="gold-subtitle">
+                    SOLUÇÕES DIGITAIS
+                </span>
+
+                <h1>
+                    SERVIÇOS QUE <span>GERAM RESULTADOS</span>
+                </h1>
+
+                <p>
+                    A MediaBoost desenvolve estratégias inteligentes para fortalecer marcas, aumentar vendas e posicionar empresas no digital com performance, criatividade e inovação.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services-page">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    NOSSA EXPERTISE
+                </span>
+
+                <h2>
+                    O QUE FAZEMOS
+                </h2>
+
+                <p>
+                    Serviços completos para empresas que desejam crescer, gerar autoridade e conquistar resultados reais no ambiente digital.
+                </p>
+
+            </div>
+
+            <div class="services-grid">
+
+                <!-- CARD -->
+                <div class="service-card">
+
+                    <div class="service-number">
+                        01
+                    </div>
+
+                    <h3>Google Ads</h3>
+
+                    <p>
+                        Campanhas estratégicas para atrair clientes qualificados e aumentar conversões.
+                    </p>
+
+                    <div class="service-list">
+                        <span>Pesquisa Google</span>
+                        <span>Campanhas inteligentes</span>
+                        <span>Remarketing</span>
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="service-card">
+
+                    <div class="service-number">
+                        02
+                    </div>
+
+                    <h3>Social Media</h3>
+
+                    <p>
+                        Gestão profissional das redes sociais para fortalecer sua marca e gerar conexão.
+                    </p>
+
+                    <div class="service-list">
+                        <span>Planejamento estratégico</span>
+                        <span>Conteúdo criativo</span>
+                        <span>Crescimento orgânico</span>
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="service-card">
+
+                    <div class="service-number">
+                        03
+                    </div>
+
+                    <h3>Branding</h3>
+
+                    <p>
+                        Construção de marcas modernas, fortes e memoráveis para o mercado digital.
+                    </p>
+
+                    <div class="service-list">
+                        <span>Identidade visual</span>
+                        <span>Posicionamento</span>
+                        <span>Estratégia de marca</span>
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="service-card">
+
+                    <div class="service-number">
+                        04
+                    </div>
+
+                    <h3>Marketing Digital</h3>
+
+                    <p>
+                        Estratégias completas focadas em crescimento, vendas e autoridade online.
+                    </p>
+
+                    <div class="service-list">
+                        <span>Planejamento digital</span>
+                        <span>Funil de vendas</span>
+                        <span>Performance online</span>
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="service-card">
+
+                    <div class="service-number">
+                        05
+                    </div>
+
+                    <h3>Tráfego Pago</h3>
+
+                    <p>
+                        Anúncios inteligentes para acelerar resultados e aumentar o retorno sobre investimento.
+                    </p>
+
+                    <div class="service-list">
+                        <span>Meta Ads</span>
+                        <span>Escala de campanhas</span>
+                        <span>Conversão avançada</span>
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+                <div class="service-card">
+
+                    <div class="service-number">
+                        06
+                    </div>
+
+                    <h3>Design Criativo</h3>
+
+                    <p>
+                        Artes modernas e profissionais que destacam sua marca e fortalecem sua presença visual.
+                    </p>
+
+                    <div class="service-list">
+                        <span>Posts profissionais</span>
+                        <span>Materiais visuais</span>
+                        <span>Design premium</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="results-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    PERFORMANCE
+                </span>
+
+                <h2>
+                    RESULTADOS QUE IMPACTAM
+                </h2>
+
+            </div>
+
+            <div class="results-grid">
+
+                <div class="result-card">
+                    <h3>+350%</h3>
+                    <p>Crescimento médio em campanhas digitais.</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>+120</h3>
+                    <p>Projetos entregues com excelência.</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>+80</h3>
+                    <p>Empresas atendidas em diferentes segmentos.</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>5★</h3>
+                    <p>Avaliação média dos nossos clientes.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-services">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    VAMOS CRESCER JUNTOS
+                </span>
+
+                <h2>
+                    SUA EMPRESA NO PRÓXIMO NÍVEL
+                </h2>
+
+                <p>
+                    A MediaBoost está pronta para desenvolver estratégias que realmente geram crescimento, autoridade e resultados para sua empresa.
+                </p>
+
+                <a href="contato.html" class="btn-gold">
+                    SOLICITAR ORÇAMENTO
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

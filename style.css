@@ -31,6 +31,11 @@ body{
     overflow-x: hidden;
 }
 
+img{
+    max-width: 100%;
+    display: block;
+}
+
 /* =========================================
    LINHA SUPERIOR
 ========================================= */
@@ -60,6 +65,7 @@ body::before{
     max-width: 1350px;
 
     margin: auto;
+
     padding: 0 40px;
 }
 
@@ -88,7 +94,9 @@ body::before{
 
 .nav-container{
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 }
 
@@ -98,6 +106,7 @@ body::before{
 
 nav{
     display: flex;
+
     gap: 35px;
 }
 
@@ -189,6 +198,7 @@ button:hover{
 
 .btn-gold:hover{
     background: var(--gold);
+
     color: black;
 }
 
@@ -202,11 +212,12 @@ button:hover{
     min-height: 100vh;
 
     display: flex;
+
     align-items: center;
 
     overflow: hidden;
 
-    padding-top: 140px;
+    padding: 160px 0 100px;
 
     background:
     linear-gradient(to right, rgba(0,0,0,0.95) 30%, rgba(0,0,0,0.5)),
@@ -218,6 +229,7 @@ button:hover{
 
 .hero-overlay{
     position: absolute;
+
     inset: 0;
 
     background:
@@ -324,6 +336,12 @@ button:hover{
 
 .section-title p{
     color: var(--gray);
+
+    max-width: 700px;
+
+    margin: auto;
+
+    line-height: 1.8;
 }
 
 /* =========================================
@@ -337,7 +355,7 @@ button:hover{
 .services-grid{
     display: grid;
 
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
 
     gap: 25px;
 }
@@ -385,7 +403,7 @@ button:hover{
 ========================================= */
 
 .clients{
-    padding: 100px 0;
+    padding: 120px 0;
 
     background: #080808;
 }
@@ -394,6 +412,7 @@ button:hover{
     display: flex;
 
     justify-content: center;
+
     align-items: center;
 
     gap: 18px;
@@ -420,20 +439,26 @@ button:hover{
 .clients-grid{
     display: grid;
 
-    grid-template-columns: repeat(7,1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
 
-    gap: 18px;
+    gap: 25px;
+
+    align-items: center;
 }
 
 .client-card{
     background: #f5f5f5;
 
-    border-radius: 18px;
+    border-radius: 22px;
 
-    height: 120px;
+    min-height: 180px;
+
+    padding: 25px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     overflow: hidden;
@@ -446,11 +471,15 @@ button:hover{
 }
 
 .client-card img{
-    width: 80%;
+    width: 100%;
 
-    max-height: 70px;
+    max-width: 150px;
+
+    max-height: 90px;
 
     object-fit: contain;
+
+    margin: auto;
 }
 
 /* =========================================
@@ -483,8 +512,6 @@ select{
     appearance: none;
 }
 
-/* SELECT */
-
 select{
     cursor: pointer;
 
@@ -499,14 +526,10 @@ select option{
     color: white;
 }
 
-/* PLACEHOLDER */
-
 input::placeholder,
 textarea::placeholder{
     color: #8d8d8d;
 }
-
-/* FOCUS */
 
 input:focus,
 textarea:focus,
@@ -515,8 +538,6 @@ select:focus{
 
     box-shadow: 0 0 15px rgba(244,180,0,0.25);
 }
-
-/* TEXTAREA */
 
 textarea{
     height: 180px;
@@ -546,6 +567,7 @@ textarea{
     position: absolute;
 
     right: 18px;
+
     top: 22px;
 
     font-size: 18px;
@@ -724,18 +746,8 @@ textarea{
         display: none;
     }
 
-    .hero-grid,
-    .contact-grid,
-    .services-grid{
+    .hero-grid{
         grid-template-columns: 1fr;
-    }
-
-    .services-grid{
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .clients-grid{
-        grid-template-columns: repeat(3,1fr);
     }
 
     .footer-grid{
@@ -757,13 +769,16 @@ textarea{
         padding: 0 25px;
     }
 
+    .hero{
+        padding-top: 140px;
+    }
+
     .hero-title{
         font-size: 3.5rem;
     }
 
     .mini-title,
     .section-title h2,
-    .contact-left h2,
     .clients-title h2,
     .orcamento-title h1{
         font-size: 2.3rem;
@@ -775,16 +790,16 @@ textarea{
         grid-template-columns: 1fr;
     }
 
-    .input-row{
-        flex-direction: column;
-    }
-
     .btn-header{
         display: none;
     }
 
     .hero-right,
     .orcamento-box{
-        padding: 35px;
+        padding: 35px 25px;
+    }
+
+    .client-card{
+        min-height: 150px;
     }
 }

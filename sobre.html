@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sobre Nós | MediaBoost</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* HERO */
+
+        .about-hero{
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 180px 0 120px;
+
+            background:
+            linear-gradient(to right, rgba(0,0,0,0.92), rgba(0,0,0,0.55)),
+            url('empresa.jpg');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-grid{
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .about-image img{
+            width: 100%;
+
+            height: 650px;
+
+            object-fit: cover;
+
+            border-radius: 35px;
+
+            box-shadow:
+            0 0 50px rgba(0,0,0,0.5),
+            0 0 30px rgba(244,180,0,0.12);
+        }
+
+        .about-content{
+            background: rgba(0,0,0,0.45);
+
+            padding: 55px;
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .about-content h1{
+            font-size: 5rem;
+
+            font-weight: 900;
+
+            line-height: 0.95;
+
+            margin: 20px 0 30px;
+        }
+
+        .about-content h1 span{
+            color: var(--gold);
+        }
+
+        .about-content p{
+            color: #d8d8d8;
+
+            line-height: 2;
+
+            margin-bottom: 25px;
+        }
+
+        /* STATS */
+
+        .stats{
+            padding: 120px 0;
+
+            background: #080808;
+        }
+
+        .stats-grid{
+            display: grid;
+
+            grid-template-columns: repeat(4,1fr);
+
+            gap: 30px;
+
+            margin-top: 70px;
+        }
+
+        .stat-card{
+            background: #101010;
+
+            border: 1px solid rgba(255,255,255,0.05);
+
+            border-radius: 25px;
+
+            padding: 45px 30px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .stat-card:hover{
+            transform: translateY(-10px);
+
+            border-color: var(--gold);
+        }
+
+        .stat-card h3{
+            font-size: 3rem;
+
+            color: var(--gold);
+
+            margin-bottom: 15px;
+        }
+
+        .stat-card p{
+            color: #cfcfcf;
+        }
+
+        /* TEAM */
+
+        .team-section{
+            padding: 120px 0;
+        }
+
+        .team-grid{
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+
+            gap: 30px;
+
+            margin-top: 70px;
+        }
+
+        .team-card{
+            background: #101010;
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255,255,255,0.05);
+
+            transition: 0.3s;
+        }
+
+        .team-card:hover{
+            transform: translateY(-10px);
+
+            border-color: var(--gold);
+        }
+
+        .team-card img{
+            width: 100%;
+
+            height: 320px;
+
+            object-fit: cover;
+        }
+
+        .team-info{
+            padding: 30px;
+
+            text-align: center;
+        }
+
+        .team-info h3{
+            margin-bottom: 10px;
+
+            font-size: 1.5rem;
+        }
+
+        .team-info span{
+            color: var(--gold);
+
+            font-size: 14px;
+        }
+
+        .team-info p{
+            margin-top: 20px;
+
+            color: #cfcfcf;
+
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVO */
+
+        @media(max-width: 1100px){
+
+            .about-grid,
+            .stats-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img{
+                height: 500px;
+            }
+
+        }
+
+        @media(max-width: 700px){
+
+            .about-content{
+                padding: 35px;
+            }
+
+            .about-content h1{
+                font-size: 3rem;
+            }
+
+            .stats-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img{
+                height: 350px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <img src="logo.png" alt="MediaBoost" class="logo-img">
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+
+            <a href="contato.html" class="btn-header">
+                ORÇAMENTO
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="about-hero">
+
+        <div class="container">
+
+            <div class="about-grid">
+
+                <!-- IMAGEM -->
+                <div class="about-image">
+
+                    <img src="empresa.jpg" alt="Equipe MediaBoost">
+
+                </div>
+
+                <!-- TEXTO -->
+                <div class="about-content">
+
+                    <span class="gold-subtitle">
+                        QUEM SOMOS
+                    </span>
+
+                    <h1>
+                        A <span>MEDIABOOST</span><br>
+                        TRANSFORMA MARCAS
+                    </h1>
+
+                    <p>
+                        Somos uma agência de marketing digital criada para ajudar empresas a crescerem no ambiente online com estratégias modernas, branding forte e campanhas inteligentes.
+                    </p>
+
+                    <p>
+                        Nosso foco é gerar autoridade, posicionamento premium e resultados reais através de tráfego pago, design criativo, social media e performance digital.
+                    </p>
+
+                    <p>
+                        Na MediaBoost, acreditamos que criatividade e estratégia precisam caminhar juntas para criar marcas memoráveis.
+                    </p>
+
+                    <a href="contato.html" class="btn-gold">
+                        FALAR COM ESPECIALISTA
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+    <section class="stats">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    RESULTADOS
+                </span>
+
+                <h2>
+                    NÚMEROS DA MEDIABOOST
+                </h2>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>+120</h3>
+                    <p>Projetos Entregues</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>+80</h3>
+                    <p>Clientes Ativos</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>+350%</h3>
+                    <p>Crescimento Médio</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>5★</h3>
+                    <p>Avaliação dos Clientes</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EQUIPE -->
+    <section class="team-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="gold-subtitle">
+                    NOSSA EQUIPE
+                </span>
+
+                <h2>
+                    ESPECIALISTAS EM PERFORMANCE
+                </h2>
+
+                <p>
+                    Uma equipe focada em criatividade, tecnologia e crescimento.
+                </p>
+
+            </div>
+
+            <div class="team-grid">
+
+                <!-- 1 -->
+                <div class="team-card">
+
+                    <img src="aninha.png" alt="Ana Clara Carvalho">
+
+                    <div class="team-info">
+
+                        <h3>Ana Clara Carvalho</h3>
+
+                        <span>CEO & Estratégia Digital</span>
+
+                        <p>
+                            Especialista em branding e posicionamento de marcas no ambiente digital.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 2 -->
+                <div class="team-card">
+
+                    <img src="estel.png" alt="Estella Almeida">
+
+                    <div class="team-info">
+
+                        <h3>Estella Almeida</h3>
+
+                        <span>Social Media Manager</span>
+
+                        <p>
+                            Responsável por campanhas criativas e crescimento nas redes sociais.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 3 -->
+                <div class="team-card">
+
+                    <img src="mari.png" alt="Mariana Martins">
+
+                    <div class="team-info">
+
+                        <h3>Mariana Martins</h3>
+
+                        <span>Gestor de Tráfego</span>
+
+                        <p>
+                            Especialista em anúncios de alta conversão e campanhas de performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 4 -->
+                <div class="team-card">
+
+                    <img src="helo.png" alt="Heloísa Dionísio">
+
+                    <div class="team-info">
+
+                        <h3>Heloísa Dionísio</h3>
+
+                        <span>Designer Criativa</span>
+
+                        <p>
+                            Desenvolve identidades visuais modernas e materiais criativos para campanhas digitais.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 5 -->
+                <div class="team-card">
+
+                    <img src="bel.png" alt="Maria Isabel Borges">
+
+                    <div class="team-info">
+
+                        <h3>Maria Isabel Borges</h3>
+
+                        <span>Especialista em Branding</span>
+
+                        <p>
+                            Atua no fortalecimento de marcas através de posicionamento estratégico e comunicação visual.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- 6 -->
+                <div class="team-card">
+
+                    <img src="glo.png" alt="Glória Maria">
+
+                    <div class="team-info">
+
+                        <h3>Glória Maria</h3>
+
+                        <span>Copywriter & Marketing</span>
+
+                        <p>
+                            Cria conteúdos persuasivos e estratégias focadas em conexão e conversão de clientes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
