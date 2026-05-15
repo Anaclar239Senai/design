@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento | MediaBoost</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para feedback do formulário */
+        .input-group { position: relative; width: 100%; }
+        .status-icon { position: absolute; right: 15px; top: 22px; font-size: 18px; }
+        .success input, .success select, .success textarea { border-color: #2ecc71 !important; }
+        .error input, .error select, .error textarea { border-color: #ff4d4d !important; }
+        .loading-cep { font-size: 12px; color: var(--gold); display: none; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <img src="logo.png" alt="MediaBoost" class="logo-img">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#sobre">Sobre</a>
+                <a href="index.html#servicos">Serviços</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <a href="index.html" class="btn-header">VOLTAR</a>
+        </div>
+    </header>
+
+    <section class="orcamento-page">
+        <div class="container">
+            <div class="orcamento-box">
+                <div class="orcamento-title">
+                    <span>VAMOS CRESCER JUNTOS</span>
+                    <h1>SOLICITAR ORÇAMENTO</h1>
+                    <p>Preencha os dados e nossa equipe analisará seu perfil em até 24h.</p>
+                </div>
+
+                <form id="empresaForm" class="form-grid">
+                    <div class="input-group">
+                        <input type="text" id="nome" placeholder="Nome Completo" required minlength="3">
+                        <span class="status-icon"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="E-mail Corporativo" required>
+                        <span class="status-icon"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="tel" id="telefone" placeholder="Telefone (WhatsApp)" required maxlength="15">
+                        <span class="status-icon"></span>
+                    </div>
+                    <div class="input-group">
+                        <select id="tipoPessoa" required>
+                            <option value="">Tipo de Cliente</option>
+                            <option value="cpf">Pessoa Física</option>
+                            <option value="cnpj">Pessoa Jurídica</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" id="documento" placeholder="CPF ou CNPJ" required disabled>
+                        <span class="status-icon"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="empresa" placeholder="Nome da Empresa" required>
+                        <span class="status-icon"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" id="cep" placeholder="CEP" required maxlength="9">
+                        <span id="cep-status" class="loading-cep">Buscando endereço...</span>
+                        <span class="status-icon"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="cidade" placeholder="Cidade / UF" required readonly>
+                        <span class="status-icon"></span>
+                    </div>
+
+                    <div class="input-group full">
+                        <textarea id="mensagem" placeholder="Descreva brevemente seu objetivo ou serviço desejado" required></textarea>
+                        <span class="status-icon"></span>
+                    </div>
+
+                    <div class="form-group full">
+                        <button type="submit" id="btnEnviar">ENVIAR PROPOSTA</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const fields = {
+            telefone: document.getElementById('telefone'),
+            cep: document.getElementById('cep'),
+            documento: document.getElementById('documento'),
+            tipoPessoa: document.getElementById('tipoPessoa'),
+            cidade: document.getElementById('cidade'),
+            form: document.getElementById('empresaForm')
+        };
+
+        // Máscara Telefone
+        fields.telefone.addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '');
+            v = v.replace(/^(\d{2})(\d)/g, '($1) $2');
+            v = v.replace(/(\d{5})(\d)/, '$1-$2');
+            e.target.value = v;
+        });
+
+        // Lógica CPF/CNPJ Dinâmica
+        fields.tipoPessoa.addEventListener('change', e => {
+            fields.documento.value = '';
+            fields.documento.disabled = !e.target.value;
+            fields.documento.placeholder = e.target.value === 'cpf' ? '000.000.000-00' : '00.000.000/0000-00';
+        });
+
+        fields.documento.addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (fields.tipoPessoa.value === 'cpf') {
+                v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                e.target.maxLength = 14;
+            } else {
+                v = v.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
+                e.target.maxLength = 18;
+            }
+            e.target.value = v;
+        });
+        
+        // Máscara CEP + bloqueio de letras
+fields.cep.addEventListener('input', e => {
+
+    // Remove tudo que não for número
+    let v = e.target.value.replace(/\D/g, '');
+
+    // Limita em 8 números
+    v = v.substring(0, 8);
+
+    // Adiciona o hífen automaticamente
+    if (v.length > 5) {
+        v = v.replace(/^(\d{5})(\d)/, '$1-$2');
+    }
+
+    // Atualiza o valor
+    e.target.value = v;
+});
+
+        // API de CEP (ViaCEP) - O toque de inteligência
+        fields.cep.addEventListener('blur', async e => {
+            const cep = e.target.value.replace(/\D/g, '');
+            if (cep.length === 8) {
+                document.getElementById('cep-status').style.display = 'block';
+                try {
+                    const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                    const data = await response.json();
+                    if (!data.erro) {
+                        fields.cidade.value = `${data.localidade} - ${data.uf}`;
+                        fields.cidade.parentElement.classList.add('success');
+                    } else {
+                        alert("CEP não encontrado.");
+                    }
+                } catch (error) {
+                    console.error("Erro ao buscar CEP");
+                } finally {
+                    document.getElementById('cep-status').style.display = 'none';
+                }
+            }
+        });
+
+        // Validação Visual Global
+        const allInputs = fields.form.querySelectorAll('input, select, textarea');
+        allInputs.forEach(input => {
+            input.addEventListener('blur', () => {
+                const group = input.parentElement;
+                const icon = group.querySelector('.status-icon');
+                if (input.checkValidity() && input.value !== "") {
+                    group.classList.add('success');
+                    group.classList.remove('error');
+                    if(icon) icon.innerHTML = '✔';
+                } else {
+                    group.classList.add('error');
+                    group.classList.remove('success');
+                    if(icon) icon.innerHTML = '✖';
+                }
+            });
+        });
+
+        // Envio do Formulário
+        fields.form.addEventListener('submit', e => {
+            e.preventDefault();
+            const btn = document.getElementById('btnEnviar');
+            btn.innerText = "ENVIANDO...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert('Solicitação enviada com sucesso! Entraremos em contato.');
+                fields.form.reset();
+                btn.innerText = "ENVIAR PROPOSTA";
+                btn.style.opacity = "1";
+                document.querySelectorAll('.input-group').forEach(g => g.classList.remove('success'));
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
